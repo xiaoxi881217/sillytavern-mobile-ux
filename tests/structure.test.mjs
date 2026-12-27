@@ -27,8 +27,18 @@ test('navigation targets exist in checked core version', () => {
 });
 
 test('interface strings have namespaced Chinese translations', () => {
-    for (const [, key] of template.matchAll(/data-i18n="(qingjian:[^"]+)"/g)) {
-        assert.ok(dictionary[key], key);
+    for (const [, key, label] of template.matchAll(/data-i18n="(qingjian:[^"]+)"[^>]*>([^<]+)</g)) {
+        assert.equal(dictionary[key], label, key);
+        assert.match(label, /[\u4e00-\u9fff]/, key);
+    }
+    const labels = [
+        ...source.matchAll(/\{ group: '([^']+)'/g),
+        ...source.matchAll(/\['[^']+', '([^']+)', '#/g),
+        ...source.matchAll(/\b(?:text|button)\('([^']+)'/g),
+    ].map(match => match[1]);
+    for (const label of labels) {
+        assert.match(label, /[\u4e00-\u9fff]/, label);
+        assert.equal(dictionary[`qingjian:${label}`], label);
     }
     assert.ok(Object.keys(dictionary).every(key => key.startsWith('qingjian:')));
 });

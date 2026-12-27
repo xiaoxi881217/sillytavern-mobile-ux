@@ -5,27 +5,27 @@ const DEFAULTS = Object.freeze({
     position: 'right', favorite: 'characters',
 });
 const ROUTES = Object.freeze([
-    { group: 'Chat', items: [
-        ['characters', 'Chats and characters', '#rightNavDrawerIcon'],
-        ['options', 'Chat options', '#options_button'],
-        ['input', 'Message input', '#send_textarea'],
+    { group: '聊天', items: [
+        ['characters', '聊天与角色', '#rightNavDrawerIcon'],
+        ['options', '聊天操作', '#options_button'],
+        ['input', '消息输入', '#send_textarea'],
     ] },
-    { group: 'Connection and generation', items: [
-        ['connection', 'API Connections', '#API-status-top'],
-        ['presets', 'Presets and parameters', '#leftNavDrawerIcon'],
-        ['prompts', 'Prompt manager', '#leftNavDrawerIcon', '#completion_prompt_manager'],
-        ['reasoning', 'Reasoning', '#advanced-formatting-button .drawer-toggle', '#reasoning_auto_parse'],
+    { group: '连接与生成', items: [
+        ['connection', 'API 连接', '#API-status-top'],
+        ['presets', '预设与参数', '#leftNavDrawerIcon'],
+        ['prompts', '提示词预设', '#leftNavDrawerIcon', '#completion_prompt_manager'],
+        ['reasoning', '推理设置', '#advanced-formatting-button .drawer-toggle', '#reasoning_auto_parse'],
     ] },
-    { group: 'Personalization', items: [
-        ['world', 'World Info', '#WIDrawerIcon'],
-        ['personas', 'Personas', '#persona-management-button .drawer-toggle'],
-        ['background', 'Backgrounds', '#backgrounds-drawer-toggle'],
+    { group: '个性化', items: [
+        ['world', '世界书', '#WIDrawerIcon'],
+        ['personas', '用户身份', '#persona-management-button .drawer-toggle'],
+        ['background', '背景图片', '#backgrounds-drawer-toggle'],
     ] },
-    { group: 'More settings', items: [
-        ['user', 'User settings', '#user-settings-button .drawer-toggle'],
-        ['regex', 'Regex', '#extensions-settings-button .drawer-toggle', '#regex_container'],
-        ['extensions', 'Extension settings', '#extensions-settings-button .drawer-toggle'],
-        ['manager', 'Manage extensions', '#extensions-settings-button .drawer-toggle', '#extensions_details', 'click'],
+    { group: '更多设置', items: [
+        ['user', '用户设置', '#user-settings-button .drawer-toggle'],
+        ['regex', '正则', '#extensions-settings-button .drawer-toggle', '#regex_container'],
+        ['extensions', '扩展设置', '#extensions-settings-button .drawer-toggle'],
+        ['manager', '管理扩展', '#extensions-settings-button .drawer-toggle', '#extensions_details', 'click'],
     ] },
 ]);
 const CORE_SETTINGS = new Set([
@@ -168,7 +168,7 @@ function refreshThirdParty() {
     }
     if (section.childElementCount) {
         const heading = document.createElement('h3');
-        heading.textContent = text('Third-party settings');
+        heading.textContent = text('第三方扩展入口');
         section.prepend(heading);
     }
     section.hidden = !section.childElementCount;
@@ -177,21 +177,21 @@ function refreshThirdParty() {
 function buildNavigation() {
     root = document.createElement('div');
     root.id = 'qingjian-root';
-    const launcher = button('Open quick navigation', 'qingjian-launcher');
-    launcher.setAttribute('aria-label', text('Open quick navigation'));
+    const launcher = button('打开快捷导航', 'qingjian-launcher');
+    launcher.setAttribute('aria-label', text('打开快捷导航'));
     launcher.setAttribute('aria-expanded', 'false');
     launcher.textContent = '☰';
     launcher.addEventListener('click', () => setOpen(true));
     const sheet = document.createElement('nav');
     sheet.className = 'qingjian-sheet';
-    sheet.setAttribute('aria-label', text('Quick navigation'));
+    sheet.setAttribute('aria-label', text('快捷导航'));
     sheet.hidden = true;
     const header = document.createElement('div');
     header.className = 'qingjian-sheet-header';
     const title = document.createElement('strong');
-    title.textContent = text('Quick navigation');
-    const close = button('Close quick navigation', 'qingjian-close');
-    close.setAttribute('aria-label', text('Close quick navigation'));
+    title.textContent = text('快捷导航');
+    const close = button('关闭快捷导航', 'qingjian-close');
+    close.setAttribute('aria-label', text('关闭快捷导航'));
     close.textContent = '×';
     close.addEventListener('click', () => setOpen(false));
     header.append(title, close);
@@ -212,7 +212,7 @@ function buildNavigation() {
     }
     const thirdParty = document.createElement('section');
     thirdParty.className = 'qingjian-third-party';
-    thirdParty.setAttribute('aria-label', text('Third-party settings'));
+    thirdParty.setAttribute('aria-label', text('第三方扩展入口'));
     sheet.append(thirdParty);
     root.append(launcher, sheet);
     document.body.append(root);
