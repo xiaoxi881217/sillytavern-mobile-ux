@@ -1,0 +1,33 @@
+<section id="qingjian-settings" class="qingjian-settings extension_container">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b data-i18n="qingjian:Clear UI">Clear UI</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="enabled"><span data-i18n="qingjian:Enable UI improvements">Enable UI improvements</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="navigation"><span data-i18n="qingjian:Quick navigation">Quick navigation</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="touch"><span data-i18n="qingjian:Mobile touch targets">Mobile touch targets</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="editors"><span data-i18n="qingjian:Mobile editors">Mobile editors</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="motion"><span data-i18n="qingjian:Reduce interface motion">Reduce interface motion</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="thirdParty"><span data-i18n="qingjian:Third-party settings">Third-party settings</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="compatibility"><span data-i18n="qingjian:Theme compatibility">Theme compatibility</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-qj-setting="safeMode"><span data-i18n="qingjian:Safe mode">Safe mode</span></label>
+            <label for="qingjian-position" data-i18n="qingjian:Launcher position">Launcher position</label>
+            <select id="qingjian-position" class="text_pole" data-qj-setting="position">
+                <option value="right" data-i18n="qingjian:Right">Right</option>
+                <option value="left" data-i18n="qingjian:Left">Left</option>
+            </select>
+            <label for="qingjian-shortcuts" data-i18n="qingjian:Quick access">Quick access</label>
+            <select id="qingjian-shortcuts" class="text_pole" data-qj-setting="favorite">
+                <option value="characters" data-i18n="qingjian:Characters">Characters</option>
+                <option value="connection" data-i18n="qingjian:API Connections">API Connections</option>
+                <option value="presets" data-i18n="qingjian:Presets and parameters">Presets and parameters</option>
+                <option value="world" data-i18n="qingjian:World Info">World Info</option>
+                <option value="personas" data-i18n="qingjian:Personas">Personas</option>
+                <option value="extensions" data-i18n="qingjian:Extensions">Extensions</option>
+            </select>
+            <button type="button" class="menu_button" data-qj-reset data-i18n="qingjian:Restore defaults">Restore defaults</button>
+        </div>
+    </div>
+</section>
