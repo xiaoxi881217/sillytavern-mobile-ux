@@ -42,6 +42,7 @@ test('interface strings have namespaced Chinese translations', () => {
     }
     assert.match(template, /id="qingjian-settings"[^>]*lang="zh-CN"/);
     assert.match(source, /root\.lang = 'zh-CN'/);
+    assert.match(source, /item\.lang = heading\.closest\('\[lang\]:not\(html\)'\)\?\.lang \|\| 'und'/);
     assert.ok(Object.keys(dictionary).every(key => key.startsWith('qingjian:')));
 });
 

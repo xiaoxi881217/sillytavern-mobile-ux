@@ -154,6 +154,7 @@ function refreshThirdParty() {
         const label = heading?.textContent?.trim().replace(/\s+/g, ' ').slice(0, 42);
         if (!label) continue;
         const item = button(label, 'qingjian-item');
+        item.lang = heading.closest('[lang]:not(html)')?.lang || 'und';
         item.addEventListener('click', () => {
             setOpen(false);
             const drawer = document.querySelector('#extensions-settings-button');
