@@ -48,4 +48,6 @@ test('interface strings have namespaced Chinese translations', () => {
 
 test('no duplicated chat UI or polling', () => {
     assert.doesNotMatch(source, /setInterval|innerHTML|#chat\s*>|observer\.observe\(document\.body/);
+    assert.match(source, /if \(open\) document\.addEventListener\('pointerdown', onOutsidePointerDown\)/);
+    assert.match(source, /document\.removeEventListener\('pointerdown', onOutsidePointerDown\)/);
 });

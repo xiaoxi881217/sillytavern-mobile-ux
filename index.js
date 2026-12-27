@@ -47,11 +47,17 @@ function text(key) { return context().translate(key, `qingjian:${key}`); }
 function effective() { return settings.enabled && !settings.safeMode; }
 function save() { context().saveSettingsDebounced(); }
 
+function onOutsidePointerDown(event) {
+    if (root && !root.contains(event.target)) setOpen(false);
+}
+
 function setOpen(open, fromHistory = false) {
     if (!root) return;
     const sheet = root.querySelector('.qingjian-sheet');
     if (open === !sheet.hidden) return;
     sheet.hidden = !open;
+    if (open) document.addEventListener('pointerdown', onOutsidePointerDown);
+    else document.removeEventListener('pointerdown', onOutsidePointerDown);
     root.querySelector('.qingjian-launcher').setAttribute('aria-expanded', String(open));
     if (open) {
         refreshThirdParty();
@@ -293,9 +299,6 @@ async function initialize() {
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && root?.querySelector('.qingjian-sheet:not([hidden])')) setOpen(false);
     }, { signal });
-    document.addEventListener('pointerdown', event => {
-        if (root && !root.contains(event.target)) setOpen(false);
-    }, { signal });
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) setOpen(false);
     }, { signal });
@@ -322,6 +325,7 @@ export function onDisable() {
     if (historyToken && history.state?.qingjian === historyToken) history.back();
     cancelNavigation?.();
     aborter?.abort();
+    document.removeEventListener('pointerdown', onOutsidePointerDown);
     root?.remove();
     settingsPanel?.remove();
     root = undefined;
