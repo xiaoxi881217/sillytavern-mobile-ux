@@ -1,0 +1,102 @@
+#qingjian-root {
+    --qj-ink: var(--SmartThemeBodyColor, currentColor);
+    --qj-surface: var(--SmartThemeBlurTintColor, #252525);
+    --qj-line: var(--SmartThemeBorderColor, currentColor);
+    color: var(--qj-ink);
+    font: inherit;
+}
+#qingjian-root[hidden], #qingjian-root [hidden] { display: none !important; }
+#qingjian-root .qingjian-launcher {
+    position: fixed;
+    z-index: 3100;
+    top: calc(env(safe-area-inset-top, 0px) + 58px);
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--qj-line);
+    border-radius: 8px;
+    background: var(--qj-surface);
+    color: var(--qj-ink);
+    font: inherit;
+    cursor: pointer;
+}
+#qingjian-root[data-position="left"] .qingjian-launcher { right: auto; left: 10px; }
+#qingjian-root .qingjian-sheet {
+    position: fixed;
+    z-index: 3101;
+    top: calc(env(safe-area-inset-top, 0px) + 106px);
+    right: 10px;
+    width: min(320px, calc(100vw - 20px));
+    max-height: min(70vh, 580px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--qj-line);
+    border-radius: 10px;
+    background: var(--qj-surface);
+    color: var(--qj-ink);
+    box-shadow: 0 3px 14px var(--SmartThemeShadowColor, #0005);
+}
+#qingjian-root[data-position="left"] .qingjian-sheet { right: auto; left: 10px; }
+#qingjian-root .qingjian-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--qj-line);
+}
+#qingjian-root .qingjian-sheet h3 {
+    font-size: .85em;
+    font-weight: 500;
+    margin: 12px 12px 4px;
+    opacity: .75;
+}
+#qingjian-root .qingjian-sheet section { display: flex; flex-direction: column; }
+#qingjian-root .qingjian-sheet button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+}
+#qingjian-root .qingjian-item { padding: 10px 14px; min-height: 42px; }
+#qingjian-root .qingjian-item:hover,
+#qingjian-root .qingjian-item:focus-visible { background: var(--SmartThemeUserMesBlurTintColor, #8883); }
+#qingjian-root .qingjian-close { font-size: 1.5em; min-width: 36px; min-height: 36px; text-align: center !important; }
+#qingjian-root button:focus-visible { outline: 2px solid var(--SmartThemeEmColor, currentColor); outline-offset: -2px; }
+#qingjian-settings .inline-drawer-content { display: flex; flex-direction: column; gap: 7px; padding: 8px; }
+#qingjian-settings .checkbox_label { min-height: 32px; }
+#qingjian-settings select { max-width: 100%; }
+@media (max-width: 700px) {
+    html.qingjian-compat #qingjian-root .qingjian-sheet {
+        width: min(340px, calc(100vw - 20px));
+        max-height: min(66dvh, 560px);
+    }
+    html.qingjian-touch #send_form #options_button,
+    html.qingjian-touch #send_form #send_but,
+    html.qingjian-touch #send_form #mes_continue,
+    html.qingjian-touch #send_form #mes_stop,
+    html.qingjian-touch #send_form #mes_impersonate {
+        min-width: 38px;
+        min-height: 42px;
+        touch-action: manipulation;
+    }
+    html.qingjian-editors #WorldInfo textarea,
+    html.qingjian-editors #right-nav-panel textarea,
+    html.qingjian-editors #PersonaManagement textarea,
+    html.qingjian-editors #left-nav-panel textarea {
+        min-height: 110px;
+        max-width: 100%;
+        font-size: max(16px, var(--mainFontSize, 16px));
+    }
+    html.qingjian-editors #send_textarea { font-size: max(16px, var(--mainFontSize, 16px)); }
+    html.qingjian-compat #WorldInfo,
+    html.qingjian-compat #left-nav-panel,
+    html.qingjian-compat #right-nav-panel { max-width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #qingjian-root *, #qingjian-root *::before, #qingjian-root *::after { animation: none !important; transition: none !important; }
+}
+html.qingjian-motion #qingjian-root *, html.qingjian-motion #qingjian-root *::before,
+html.qingjian-motion #qingjian-root *::after { animation: none !important; transition: none !important; }
