@@ -31,7 +31,7 @@ const ROUTES = Object.freeze([
 const CORE_SETTINGS = new Set([
     'assets_container', 'expressions_container', 'sd_container',
     'tts_container', 'qr_container', 'regex_container', 'vectors_container',
-    'caption_container', 'translation_container',
+    'caption_container', 'translation_container', 'summarize_container',
 ]);
 let root;
 let settingsPanel;
