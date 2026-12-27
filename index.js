@@ -218,15 +218,21 @@ function syncNavigation() {
     if (!root) return;
     root.hidden = !effective() || !settings.navigation;
     root.dataset.position = settings.position;
+    const sheet = root.querySelector('.qingjian-sheet');
     for (const group of ROUTES) {
         const section = root.querySelector(`[data-group="${group.group}"]`);
+        sheet.append(section);
         for (const route of group.items) {
             const item = section?.querySelector(`[data-route="${route[0]}"]`);
             if (item) section.append(item);
         }
     }
     const favorite = root.querySelector(`[data-route="${settings.favorite}"]`);
-    if (favorite) favorite.parentElement.prepend(favorite);
+    if (favorite) {
+        const section = favorite.parentElement;
+        section.prepend(favorite);
+        sheet.querySelector('.qingjian-sheet-header').after(section);
+    }
     if (root.hidden) setOpen(false);
 }
 
