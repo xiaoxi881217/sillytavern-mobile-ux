@@ -14,7 +14,7 @@ const ROUTES = Object.freeze([
         ['connection', 'API Connections', '#API-status-top'],
         ['presets', 'Presets and parameters', '#leftNavDrawerIcon'],
         ['prompts', 'Prompt manager', '#leftNavDrawerIcon', '#completion_prompt_manager'],
-        ['reasoning', 'Reasoning', '#advanced-formatting-button .drawer-toggle', '#reasoning_select'],
+        ['reasoning', 'Reasoning', '#advanced-formatting-button .drawer-toggle', '#reasoning_auto_parse'],
     ] },
     { group: 'Personalization', items: [
         ['world', 'World Info', '#WIDrawerIcon'],
