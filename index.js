@@ -28,6 +28,18 @@ const ROUTES = Object.freeze([
         ['manager', 'Manage extensions', '#extensions-settings-button .drawer-toggle', '#extensions_details', 'click'],
     ] },
 ]);
+const CORE_SETTINGS = new Set([
+    'assets_container', 'typing_indicator_container', 'expressions_container',
+    'sd_container', 'tts_container', 'rvc_container', 'stt_container',
+    'audio_container', 'silence_container', 'objective_container', 'blip_container',
+    'live2d_container', 'vrm_container', 'timelines_container', 'webllm_container',
+    'rss_container', 'websearch_container', 'emulatorjs_container', 'qr_container',
+    'translation_container', 'caption_container', 'idle_container',
+    'summarize_container', 'hypebot_container', 'regex_container',
+    'vectors_container', 'randomizer_container', 'chromadb_container',
+    'message_limit_container', 'injects_container', 'accuweather_container',
+    'dice_container',
+]);
 let root;
 let settingsPanel;
 let settings;
@@ -144,7 +156,7 @@ function refreshThirdParty() {
     if (!settings.thirdParty) { section.hidden = true; return; }
     const candidates = document.querySelectorAll('#extensions_settings > [id], #extensions_settings2 > [id]');
     for (const candidate of candidates) {
-        if (candidate.id === 'qingjian-settings') continue;
+        if (candidate.id === 'qingjian-settings' || CORE_SETTINGS.has(candidate.id)) continue;
         const heading = candidate.querySelector('h3, h4, .inline-drawer-header');
         const label = heading?.textContent?.trim().replace(/\s+/g, ' ').slice(0, 42);
         if (!label) continue;
