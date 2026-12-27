@@ -53,7 +53,7 @@ function setOpen(open, fromHistory = false) {
         historyToken = Math.random().toString(36).slice(2);
         history.pushState({ ...history.state, qingjian: historyToken }, '');
         sheet.querySelector('button')?.focus({ preventScroll: true });
-    } else if (!fromHistory && history.state?.qingjian === historyToken) {
+    } else if (!fromHistory && historyToken && history.state?.qingjian === historyToken) {
         history.back();
     }
 }
@@ -306,7 +306,7 @@ export function onDisable() {
     active = false;
     if (loadPending) window.removeEventListener('load', initialize);
     loadPending = false;
-    if (history.state?.qingjian === historyToken) history.back();
+    if (historyToken && history.state?.qingjian === historyToken) history.back();
     cancelNavigation?.();
     aborter?.abort();
     root?.remove();
