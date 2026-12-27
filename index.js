@@ -177,6 +177,7 @@ function refreshThirdParty() {
 function buildNavigation() {
     root = document.createElement('div');
     root.id = 'qingjian-root';
+    root.lang = 'zh-CN';
     const launcher = button('打开快捷导航', 'qingjian-launcher');
     launcher.setAttribute('aria-label', text('打开快捷导航'));
     launcher.setAttribute('aria-expanded', 'false');

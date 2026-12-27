@@ -40,6 +40,8 @@ test('interface strings have namespaced Chinese translations', () => {
         assert.match(label, /[\u4e00-\u9fff]/, label);
         assert.equal(dictionary[`qingjian:${label}`], label);
     }
+    assert.match(template, /id="qingjian-settings"[^>]*lang="zh-CN"/);
+    assert.match(source, /root\.lang = 'zh-CN'/);
     assert.ok(Object.keys(dictionary).every(key => key.startsWith('qingjian:')));
 });
 
