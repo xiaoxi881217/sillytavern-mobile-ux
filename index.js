@@ -29,16 +29,9 @@ const ROUTES = Object.freeze([
     ] },
 ]);
 const CORE_SETTINGS = new Set([
-    'assets_container', 'typing_indicator_container', 'expressions_container',
-    'sd_container', 'tts_container', 'rvc_container', 'stt_container',
-    'audio_container', 'silence_container', 'objective_container', 'blip_container',
-    'live2d_container', 'vrm_container', 'timelines_container', 'webllm_container',
-    'rss_container', 'websearch_container', 'emulatorjs_container', 'qr_container',
-    'translation_container', 'caption_container', 'idle_container',
-    'summarize_container', 'hypebot_container', 'regex_container',
-    'vectors_container', 'randomizer_container', 'chromadb_container',
-    'message_limit_container', 'injects_container', 'accuweather_container',
-    'dice_container',
+    'assets_container', 'expressions_container', 'sd_container',
+    'tts_container', 'qr_container', 'regex_container', 'vectors_container',
+    'caption_container', 'translation_container',
 ]);
 let root;
 let settingsPanel;
