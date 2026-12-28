@@ -50,4 +50,7 @@ test('no duplicated chat UI or polling', () => {
     assert.doesNotMatch(source, /setInterval|innerHTML|#chat\s*>|observer\.observe\(document\.body/);
     assert.match(source, /if \(open\) document\.addEventListener\('pointerdown', onOutsidePointerDown\)/);
     assert.match(source, /document\.removeEventListener\('pointerdown', onOutsidePointerDown\)/);
+    assert.match(source, /focusFrame = requestAnimationFrame\(\(\) => \{\s*focusFrame = requestAnimationFrame/);
+    assert.match(source, /if \(root && !sheet\.hidden\) sheet\.querySelector\('button'\)\?\.focus/);
+    assert.match(source, /cancelAnimationFrame\(focusFrame\)/);
 });
