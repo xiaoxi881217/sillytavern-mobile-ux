@@ -41,6 +41,7 @@ let historyToken;
 let active = false;
 let loadPending = false;
 let cancelNavigation;
+let focusFrame;
 
 function context() { return SillyTavern.getContext(); }
 function text(key) { return context().translate(key, `qingjian:${key}`); }
@@ -55,6 +56,8 @@ function setOpen(open, fromHistory = false) {
     if (!root) return;
     const sheet = root.querySelector('.qingjian-sheet');
     if (open === !sheet.hidden) return;
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame);
+    focusFrame = undefined;
     sheet.hidden = !open;
     if (open) document.addEventListener('pointerdown', onOutsidePointerDown);
     else document.removeEventListener('pointerdown', onOutsidePointerDown);
@@ -63,7 +66,12 @@ function setOpen(open, fromHistory = false) {
         refreshThirdParty();
         historyToken = Math.random().toString(36).slice(2);
         history.pushState({ ...history.state, qingjian: historyToken }, '');
-        sheet.querySelector('button')?.focus({ preventScroll: true });
+        focusFrame = requestAnimationFrame(() => {
+            focusFrame = requestAnimationFrame(() => {
+                focusFrame = undefined;
+                if (root && !sheet.hidden) sheet.querySelector('button')?.focus({ preventScroll: true });
+            });
+        });
     } else if (!fromHistory && historyToken && history.state?.qingjian === historyToken) {
         history.back();
     }
@@ -324,6 +332,8 @@ export function onDisable() {
     loadPending = false;
     if (historyToken && history.state?.qingjian === historyToken) history.back();
     cancelNavigation?.();
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame);
+    focusFrame = undefined;
     aborter?.abort();
     document.removeEventListener('pointerdown', onOutsidePointerDown);
     root?.remove();
